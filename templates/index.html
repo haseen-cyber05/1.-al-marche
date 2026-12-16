@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المارشي | Al-Marché</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f1c18;
+            --card-bg: #162822;
+            --gold: #d4af37;
+            --emerald: #2d6a4f;
+            --text-light: #f1f5f2;
+            --text-muted: #a3b8b0;
+        }
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            color: var(--text-light);
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08) 2px, transparent 2.5px),
+                linear-gradient(45deg, rgba(45, 106, 79, 0.12) 25%, transparent 25%, transparent 75%, rgba(45, 106, 79, 0.12) 75%),
+                linear-gradient(-45deg, rgba(45, 106, 79, 0.12) 25%, transparent 25%, transparent 75%, rgba(45, 106, 79, 0.12) 75%);
+            background-size: 40px 40px;
+            padding-bottom: 80px;
+        }
+        .header {
+            position: relative;
+            text-align: center;
+            padding: 20px 15px;
+            background: linear-gradient(180deg, rgba(10, 20, 17, 0.95) 0%, rgba(15, 28, 24, 0.85) 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .music-toggle {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .logo-box { display: inline-flex; flex-direction: column; align-items: center; }
+        .crescent-zellige { width: 54px; height: 54px; margin-bottom: 4px; }
+        .brand-ar { font-family: 'Reem Kufi', sans-serif; font-size: 2rem; color: var(--gold); line-height: 1; margin: 0; }
+        .brand-en { font-size: 0.85rem; letter-spacing: 3px; color: var(--text-muted); margin-top: 4px; }
+        .container { max-width: 600px; margin: auto; padding: 15px; }
+        .alert {
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .open-room-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, var(--gold), #b58922);
+            color: #0f1c18;
+            font-weight: 700;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-family: 'Cairo', sans-serif;
+        }
+        .section-title { font-size: 1.2rem; color: var(--gold); margin-bottom: 12px; }
+        .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .room-badge {
+            font-size: 0.75rem;
+            background: rgba(45, 106, 79, 0.4);
+            color: #8ce0b8;
+            padding: 3px 8px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+        .room-music-btn {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 6px;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            cursor: pointer;
+            margin-bottom: 6px;
+            font-family: 'Cairo', sans-serif;
+        }
+        .product-title { font-weight: 700; font-size: 1rem; margin: 5px 0; }
+        .price-row { display: flex; align-items: center; justify-content: space-between; margin: 10px 0; flex-wrap: wrap; gap: 5px; }
+        .price { font-weight: 700; color: var(--gold); font-size: 1.1rem; }
+        .neg-badge {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            font-size: 0.7rem;
+            padding: 2px 7px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .buy-btn {
+            width: 100%;
+            background: var(--emerald);
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            z-index: 100;
+        }
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--gold);
+            border-radius: 16px;
+            padding: 20px;
+            width: 100%;
+            max-width: 400px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-content input {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0 12px;
+            border-radius: 8px;
+            border: 1px solid #2d4a40;
+            background: #0f1c18;
+            color: white;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop></audio>
+
+<div class="header">
+    <button class="music-toggle" id="globalMusicBtn" onclick="toggleGlobalMusic()">🔇 تشغيل الموسيقى</button>
+    <div class="logo-box">
+        <svg class="crescent-zellige" viewBox="0 0 100 100">
+            <defs>
+                <pattern id="zelligePat" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <rect width="20" height="20" fill="#1b4332"/>
+                    <polygon points="10,0 20,10 10,20 0,10" fill="#d4af37"/>
+                    <circle cx="10" cy="10" r="3" fill="#9b2226"/>
+                </pattern>
+            </defs>
+            <path d="M 65 10 A 42 42 0 1 0 65 90 A 32 32 0 1 1 65 10 Z" fill="url(#zelligePat)" stroke="#d4af37" stroke-width="2.5"/>
+        </svg>
+        <h1 class="brand-ar">المارشي</h1>
+        <span class="brand-en">AL-MARCHÉ</span>
+    </div>
+</div>
+
+<div class="container">
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for msg in messages %}
+                <div class="alert">{{ msg }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <button class="open-room-btn" onclick="document.getElementById('createRoomModal').style.display='flex'">
+        + احجز غرفتك التجارية الآن (عمولة 10% فقط)
+    </button>
+
+    <h2 class="section-title">المنتجات والغرف النشطة</h2>
+    <div class="product-grid">
+        {% for p in products %}
+        <div class="product-card" style="border-top: 3px solid {{ p.theme_color }};">
+            <div>
+                <span class="room-badge">{{ p.room_name }} • {{ p.wilaya }}</span>
+                {% if p.music_url %}
+                    <button class="room-music-btn" onclick="playRoomMusic('{{ p.music_url }}')">🎵 موسيقى الغرفة</button>
+                {% endif %}
+                <div class="product-title">{{ p.title }}</div>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price">{{ p.price }} دج</span>
+                    {% if p.allow_negotiation %}
+                        <span class="neg-badge" onclick="openOrderModal({{ p.id }}, '{{ p.title }}', {{ p.price }}, true)">
+                            قابل للتفاوض 🤝
+                        </span>
+                    {% endif %}
+                </div>
+                <button class="buy-btn" style="background: {{ p.theme_color }};" 
+                        onclick="openOrderModal({{ p.id }}, '{{ p.title }}', {{ p.price }}, false)">
+                    شراء مباشر
+                </button>
+            </div>
+        </div>
+        {% else %}
+        <p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">
+            لا توجد منتجات معروضة حاليًا. كن أول تاجر يحجز غرفته!
+        </p>
+        {% endfor %}
+    </div>
+</div>
+
+<div id="createRoomModal" class="modal">
+    <div class="modal-content">
+        <h3 style="color: var(--gold); margin-top: 0;">حجز غرفة تجارية جديدة</h3>
+        <form action="/create_room" method="POST">
+            <label>اسم الغرفة (المتجر):</label>
+            <input type="text" name="name" placeholder="مثال: غرفة النور للإلكترونيات" required>
+            
+            <label>رقم الهاتف (للتواصل عند تأكيد البيع):</label>
+            <input type="text" name="phone" placeholder="0550000000" required>
+            
+            <label>الولاية:</label>
+            <input type="text" name="wilaya" placeholder="الجزائر العاصمة" required>
+
+            <label>لون الغرفة المفضل:</label>
+            <input type="color" name="theme_color" value="#2d6a4f" style="height: 45px; padding: 2px;">
+
+            <label>رابط موسيقى الغرفة (اختياري - رابط MP3 مباشر):</label>
+            <input type="url" name="music_url" placeholder="اتركه فارغًا إذا كنت لا تريد موسيقى">
+
+            <label style="display: flex; align-items: center; gap: 8px; margin-bottom: 15px;">
